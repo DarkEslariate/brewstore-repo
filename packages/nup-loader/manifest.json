@@ -7,6 +7,7 @@
       "description": "Standalone backup loader for kaiHEN. Needs our kaiHEN and hbmenu builds plus a donor game.",
       "version": "build-da98c7e",
       "url": "https://github.com/Doofenshmirtz-Homebrew-Incorporated/nup-loader",
+      "icon": "https://raw.githubusercontent.com/Doofenshmirtz-Homebrew-Incorporated/nup-loader/main/icon.jpg",
       "release": "latest",
       "asset": "nup-loader.zip",
       "marker": "sdmc:/kaihen/plugins/nupvfs.nso",

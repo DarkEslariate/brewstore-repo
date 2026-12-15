@@ -218,7 +218,7 @@ see [schema.example.json](schema.example.json)):
 
 Real examples in this repo:
 - Multi-path archive layout: `packages/libinject/manifest.json` + `schemas/5d524daa9ecd013e.json`
-- Plugin + program + NRO archive: `packages/nup-loader/manifest.json` + `schemas/ebc77bd3ac41ca9b.json`
+- Plugin + NRO archive: `packages/nup-loader/manifest.json` + `schemas/ebc77bd3ac41ca9b.json`
 - `depends`-only schema (with `system: true`): `packages/okaihen/manifest.json` + `schemas/908c53797005b064.json`
 
 GitLab project URLs are also supported for release resolution:

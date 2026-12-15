@@ -5,10 +5,6 @@
       "to": "sdmc:/switch/nup-loader/nup-loader.nro"
     },
     {
-      "from": "kaihen/programs/nup-loader.nro",
-      "to": "sdmc:/kaihen/programs/nup-loader.nro"
-    },
-    {
       "from": "kaihen/plugins/nupvfs.nso",
       "to": "sdmc:/kaihen/plugins/nupvfs.nso"
     }
