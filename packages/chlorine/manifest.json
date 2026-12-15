@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "name": "chlorine",
+      "title": "Chlorine",
+      "author": "Ben216k",
+      "description": "kaiHEN-based creport replacement that saves full, unencrypted crash reports with backtraces. Needs a kaiHEN with system LayeredFS (Ben216k's fork or okaiHEN). Writes to the console's error history: ban risk if the console goes online.",
+      "url": "https://github.com/Ben216k/Chlorine",
+      "release": "latest",
+      "assetTemplate": "Chlorine-{version}.zip",
+      "marker": "sdmc:/switch/chlorine.nro",
+      "schema": "c60a50c5ab8e5e26",
+      "category": "sys"
+    }
+  ]
+}

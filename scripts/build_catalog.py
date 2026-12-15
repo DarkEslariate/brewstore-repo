@@ -72,13 +72,15 @@ MAX_EXTRACT_ONLY = 8
 # destination. The catalogue carries the layout as "files" and no target, so
 # a brewstore without schemas never unpacks it into the SD card root.
 # Destinations: under sdmc:/switch/, kaiHEN's plugins and modules
-# folders, or the package's own sdmc:/kaihen/<name>/ (not one of kaiHEN's).
+# folders, a program's LayeredFS folder sdmc:/kaihen/contents/<program id>/,
+# or the package's own sdmc:/kaihen/<name>/ (not one of kaiHEN's).
 MAX_FILES = 8
 MAX_DEPENDS = 8
 CATEGORIES = frozenset({"uti", "app", "game", "sys"})
 SCHEMA_KEYS = frozenset({"files", "depends"})
 KAIHEN_SHARED_FOLDERS = frozenset({"plugins", "modules", "programs"})
-KAIHEN_RESERVED_FOLDERS = frozenset({"bin", "lib", "config", "logs", "plugins", "modules", "programs"})
+KAIHEN_RESERVED_FOLDERS = frozenset({"bin", "lib", "config", "logs", "plugins", "modules", "programs", "contents"})
+PROGRAM_ID_RE = re.compile(r"[0-9A-Fa-f]{16}")
 
 # A run-local cache avoids querying the same repository more than once.
 _RELEASE_CACHE: dict[tuple[str, str], list[dict[str, Any]]] = {}
@@ -616,6 +618,9 @@ def valid_destination(to: str, name: str) -> bool:
         return False
     if parts[1] in KAIHEN_SHARED_FOLDERS:
         return True
+    if parts[1] == "contents":
+        return (len(parts) >= 3 and PROGRAM_ID_RE.fullmatch(parts[2]) is not None
+                and (len(parts) > 3 or folder))
     return parts[1].casefold() == name.casefold() and name.casefold() not in KAIHEN_RESERVED_FOLDERS
 
 
@@ -638,7 +643,8 @@ def validate_files(package: dict[str, Any]) -> None:
         if not valid_destination(to, name):
             raise BuildError(
                 f"{name}: schema destination {to!r} must be under sdmc:/switch/<path>, "
-                f"sdmc:/kaihen/plugins/, sdmc:/kaihen/modules/, sdmc:/kaihen/programs/ or sdmc:/kaihen/{name}/"
+                f"sdmc:/kaihen/plugins/, sdmc:/kaihen/modules/, sdmc:/kaihen/programs/, "
+                f"sdmc:/kaihen/contents/<16-hex program id>/ or sdmc:/kaihen/{name}/"
             )
     if "target" in package:
         raise BuildError(f"{name}: a schema package installs where its schema says; leave out target")

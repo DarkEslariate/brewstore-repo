@@ -186,6 +186,8 @@ see [schema.example.json](schema.example.json)):
     - `sdmc:/kaihen/plugins/...`
     - `sdmc:/kaihen/modules/...`
     - `sdmc:/kaihen/programs/...`
+    - `sdmc:/kaihen/contents/<program id>/...` (a program's LayeredFS folder;
+      the program id is 16 hex digits, e.g. Chlorine's `creport` override)
     - `sdmc:/kaihen/<package>/...` (own folder, not one of kaiHEN's reserved
       folders: `bin`, `lib`, `config`, `logs`, `plugins`, `modules`, `programs`)
   - Archive entries not matched by any rule are skipped.

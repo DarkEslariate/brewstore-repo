@@ -1,0 +1,12 @@
+{
+  "files": [
+    {
+      "from": "switch/chlorine.nro",
+      "to": "sdmc:/switch/chlorine.nro"
+    },
+    {
+      "from": "kaihen/contents/0400000000000036/exefs/rtld",
+      "to": "sdmc:/kaihen/contents/0400000000000036/exefs/rtld"
+    }
+  ]
+}

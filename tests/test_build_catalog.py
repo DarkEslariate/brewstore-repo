@@ -382,6 +382,11 @@ class ValidationTests(Base):
                     mock.patch.object(catalog, "SCHEMAS_DIR", root / "schemas"):
                 loaded = catalog.validate_package_source(source(layout), manifest)
                 self.assertEqual(loaded["files"], layout)
+                program = [{"from": "kaihen/contents/0400000000000036/exefs/rtld",
+                            "to": "sdmc:/kaihen/contents/0400000000000036/exefs/rtld"},
+                           {"from": "x/", "to": "sdmc:/kaihen/contents/0100000000001000/"}]
+                self.assertEqual(catalog.validate_package_source(source(layout + program), manifest)["files"],
+                                 layout + program)
                 self.assertNotIn("target", loaded)
                 entry = {k: v for k, v in catalog_entry("libinject", asset="libinject.zip").items()
                          if k != "target"}
@@ -390,6 +395,10 @@ class ValidationTests(Base):
                 for rules, extra in (
                     ([{"from": "bin/", "to": "sdmc:/kaihen/bin/"}] + layout, {}),
                     ([{"from": "x/", "to": "sdmc:/kaihen/other/"}] + layout, {}),
+                    ([{"from": "x/", "to": "sdmc:/kaihen/contents/"}] + layout, {}),
+                    ([{"from": "rtld", "to": "sdmc:/kaihen/contents/rtld"}] + layout, {}),
+                    ([{"from": "rtld", "to": "sdmc:/kaihen/contents/04000000000036/exefs/rtld"}] + layout, {}),
+                    ([{"from": "rtld", "to": "sdmc:/kaihen/contents/0400000000000036"}] + layout, {}),
                     ([{"from": "a.json", "to": "sdmc:/kaihen/system.json"}] + layout, {}),
                     ([{"from": "hbmenu.nro", "to": "sdmc:/hbmenu.nro"}] + layout, {}),
                     ([{"from": "a/", "to": "sdmc:/switch/../kaihen/bin/"}] + layout, {}),
